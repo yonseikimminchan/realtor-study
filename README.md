@@ -2,7 +2,7 @@
 
 공인중개사 제38회(2027년) 1차·2차 동차 합격을 준비하는 설치형 웹앱입니다.
 
-- 앱 주소: https://yonseikimminchan.github.io/relator-study/
+- 앱 주소: https://yonseikimminchan.github.io/realtor-study/
 - 홈 화면에 추가하면 인터넷 없이도 볼 수 있습니다.
 - 로그인하면 기기끼리 학습 기록이 이어집니다.
 
