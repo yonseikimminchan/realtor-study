@@ -389,6 +389,13 @@ button.sync{border:0;background:none;font:inherit;font-size:13px;min-height:44px
 .lk{border:0;background:none;padding:8px 0;min-height:44px;color:var(--blue);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pv{padding:6px 0 14px;max-width:72ch}.pv h4{font-size:17px;margin:18px 0 4px}.pv p,.pv li{margin:4px 0}.pv ul{margin:0;padding-left:1.2em}#pv{scroll-margin-top:60px}
 .stp{margin:0 0 10px;padding-left:1.3em}.stp li{margin:.35em 0}.pgb{height:8px;border-radius:4px;background:var(--sky);overflow:hidden;margin:10px 0}.pgb i{display:block;height:100%;background:var(--blue)}
 html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none}
+/* iPhone·iPad 홈 화면 앱: 상태바 바로 밑에 화면 폭을 채우는 고정된 단색 띠(11px 이상)가 있으면 iOS가 흐림 효과를 없애고 상태바를 그 색으로 칠한다. 없거나 투명하면 맨 위 내용이 흐려진다. */
+#sb{display:none}
+.ios{--st:calc(12px + env(safe-area-inset-top,0px))}
+.ios #sb{display:block;position:fixed;inset:0 0 auto 0;height:var(--st);background-color:var(--deep);z-index:80;pointer-events:none}
+.ios .top{padding-top:var(--st)}
+html.ios{scroll-padding-top:calc(64px + var(--st))}.ios nav.tabs{top:var(--st)}.ios .aq,.ios .toc,.ios .omr{top:calc(60px + var(--st))}@media(min-width:901px){.ios .aq,.ios .toc,.ios .omr{max-height:calc(100vh - 76px - var(--st))}}
+@media print{.ios #sb{display:none}}
 </style>
 <script>
 /* 메인 색 열 가지: 남색 원본의 색상(H)과 채도(C)만 돌리고 밝기는 유지해 대비를 지킵니다. */
@@ -423,8 +430,10 @@ window.TH = (() => {
   return T;
 })();
 </script>
+<script>if(navigator.standalone)document.documentElement.classList.add("ios")</script>
 </head>
 <body>
+<div id="sb" aria-hidden="true"></div><script>(()=>{const r=document.documentElement;if(!r.classList.contains("ios"))return;let b=document.getElementById("sb"),c=getComputedStyle(b).backgroundColor;const f=()=>{const n=getComputedStyle(b).backgroundColor;if(n!==c){c=n;const x=b.cloneNode();b.replaceWith(x);b=x}};new MutationObserver(f).observe(r,{attributes:true});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>setTimeout(f,60))})()</script>
 <header class="top"><div class="wrap">
   <svg class="emb" viewBox="0 0 60 60" aria-hidden="true"><rect x="2" y="2" width="56" height="56" rx="7" fill="var(--seal)"/><path d="M8 27C18 25 25 19 30 11c5 8 12 14 22 16" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M14 30v20h32V30M30 24v26M14 40h32" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/></svg>
   <div><h1>공인중개사 동차 학습실</h1><p class="han">제38회 1차·2차 대비 법령 분석, 기본서, 단원별·회차별 기출</p></div>
